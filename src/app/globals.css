@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: 0.23 0.035 152;
+  --paper: 0.97 0.012 104;
+  --muted: 0.5 0.024 150;
+  --line: 0.86 0.017 122;
+  --moss: 0.53 0.105 151;
+  --clay: 0.67 0.13 48;
+  --blue: 0.58 0.11 239;
+  --font-display: "Aptos Display", "Trebuchet MS", sans-serif;
+  --font-body: "Atkinson Hyperlegible", "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: #fbfcff;
+  color: oklch(var(--ink));
+  font-family: var(--font-body);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 3px solid oklch(var(--blue));
+  outline-offset: 3px;
+}
+
+.driver-popover {
+  border-radius: 8px;
+  color: oklch(var(--ink));
+  font-family: var(--font-body);
+}
+
+.driver-popover-title {
+  font-family: var(--font-display);
+  letter-spacing: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
